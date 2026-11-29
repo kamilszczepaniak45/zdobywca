@@ -531,6 +531,66 @@ const WORDS = ['ROWER','OKNO','KOTEK','ZAMEK','LAMPA','KWIAT','RZEKA','MORZE','P
 
 function toRoman(n){ const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for(const [v,r] of m){ while(n>=v){ s+=r; n-=v; } } return s; }
 
+const CAR_MODELS = [ // model, marka
+ ['Golf','Volkswagen'],['Passat','Volkswagen'],['Polo','Volkswagen'],['Tiguan','Volkswagen'],
+ ['Octavia','Škoda'],['Fabia','Škoda'],['Superb','Škoda'],['Kodiaq','Škoda'],
+ ['Corolla','Toyota'],['Yaris','Toyota'],['RAV4','Toyota'],['Land Cruiser','Toyota'],
+ ['Civic','Honda'],['Accord','Honda'],['CR-V','Honda'],['Jazz','Honda'],
+ ['Focus','Ford'],['Fiesta','Ford'],['Mondeo','Ford'],['Mustang','Ford'],
+ ['Astra','Opel'],['Corsa','Opel'],['Insignia','Opel'],['Zafira','Opel'],
+ ['Clio','Renault'],['Mégane','Renault'],['Captur','Renault'],['Kangoo','Renault'],
+ ['Punto','Fiat'],['Panda','Fiat'],['Tipo','Fiat'],['Ducato','Fiat'],
+ ['208','Peugeot'],['308','Peugeot'],['3008','Peugeot'],['Partner','Peugeot'],
+ ['C3','Citroën'],['Berlingo','Citroën'],['C5 Aircross','Citroën'],
+ ['Qashqai','Nissan'],['Juke','Nissan'],['Micra','Nissan'],['X-Trail','Nissan'],
+ ['CX-5','Mazda'],['MX-5','Mazda'],['CX-30','Mazda'],
+ ['i30','Hyundai'],['Tucson','Hyundai'],['Kona','Hyundai'],['Santa Fe','Hyundai'],
+ ['Ceed','Kia'],['Sportage','Kia'],['Picanto','Kia'],['Sorento','Kia'],
+ ['Impreza','Subaru'],['Forester','Subaru'],['Outback','Subaru'],
+ ['Lancer','Mitsubishi'],['Outlander','Mitsubishi'],['Pajero','Mitsubishi'],
+ ['Swift','Suzuki'],['Vitara','Suzuki'],['Jimny','Suzuki'],
+ ['Duster','Dacia'],['Sandero','Dacia'],['Logan','Dacia'],
+ ['Ibiza','Seat'],['Leon','Seat'],
+ ['XC60','Volvo'],['XC90','Volvo'],
+ ['X5','BMW'],['M3','BMW'],
+ ['Sprinter','Mercedes-Benz'],['Vito','Mercedes-Benz'],
+ ['A4','Audi'],['Q7','Audi'],['TT','Audi'],
+ ['911','Porsche'],['Cayenne','Porsche'],['Panamera','Porsche'],
+ ['F40','Ferrari'],['Testarossa','Ferrari'],['Enzo','Ferrari'],
+ ['Huracán','Lamborghini'],['Aventador','Lamborghini'],['Urus','Lamborghini'],['Countach','Lamborghini'],
+ ['Model S','Tesla'],['Model 3','Tesla'],['Cybertruck','Tesla'],
+ ['Wrangler','Jeep'],['Cherokee','Jeep'],
+ ['Defender','Land Rover'],['Discovery','Land Rover'],
+ ['Camaro','Chevrolet'],['Corvette','Chevrolet'],
+ ['Challenger','Dodge'],['Viper','Dodge'],
+ ['Giulia','Alfa Romeo'],['Stelvio','Alfa Romeo'],
+ ['Veyron','Bugatti'],['Chiron','Bugatti'],
+ ['Polonez','FSO']];
+const CAR_BRANDS = [ // marka, kraj pochodzenia
+ ['Volkswagen','Niemcy'],['BMW','Niemcy'],['Mercedes-Benz','Niemcy'],['Audi','Niemcy'],['Porsche','Niemcy'],['Opel','Niemcy'],
+ ['Škoda','Czechy'],['Toyota','Japonia'],['Honda','Japonia'],['Nissan','Japonia'],['Mazda','Japonia'],['Subaru','Japonia'],
+ ['Mitsubishi','Japonia'],['Suzuki','Japonia'],['Lexus','Japonia'],['Hyundai','Korea Południowa'],['Kia','Korea Południowa'],
+ ['Ford','Stany Zjednoczone'],['Chevrolet','Stany Zjednoczone'],['Tesla','Stany Zjednoczone'],['Jeep','Stany Zjednoczone'],
+ ['Dodge','Stany Zjednoczone'],['Cadillac','Stany Zjednoczone'],['Fiat','Włochy'],['Ferrari','Włochy'],['Lamborghini','Włochy'],
+ ['Alfa Romeo','Włochy'],['Maserati','Włochy'],['Lancia','Włochy'],['Renault','Francja'],['Peugeot','Francja'],['Citroën','Francja'],
+ ['Bugatti','Francja'],['Dacia','Rumunia'],['Seat','Hiszpania'],['Cupra','Hiszpania'],['Volvo','Szwecja'],['Saab','Szwecja'],
+ ['Koenigsegg','Szwecja'],['Land Rover','Wielka Brytania'],['Jaguar','Wielka Brytania'],['Aston Martin','Wielka Brytania'],
+ ['Bentley','Wielka Brytania'],['Rolls-Royce','Wielka Brytania'],['McLaren','Wielka Brytania'],['Mini','Wielka Brytania'],
+ ['Lotus','Wielka Brytania'],['BYD','Chiny'],['Geely','Chiny'],['FSO','Polska'],['Tata','Indie'],['Lada','Rosja']];
+const CLUBS = [ // klub, kraj
+ ['Real Madryt','Hiszpania'],['FC Barcelona','Hiszpania'],['Atlético Madryt','Hiszpania'],['Sevilla FC','Hiszpania'],
+ ['Manchester United','Anglia'],['Liverpool FC','Anglia'],['Arsenal','Anglia'],['Chelsea','Anglia'],['Manchester City','Anglia'],['Tottenham Hotspur','Anglia'],
+ ['Bayern Monachium','Niemcy'],['Borussia Dortmund','Niemcy'],['Schalke 04','Niemcy'],
+ ['Juventus','Włochy'],['AC Milan','Włochy'],['Inter Mediolan','Włochy'],['AS Roma','Włochy'],['SSC Napoli','Włochy'],
+ ['Paris Saint-Germain','Francja'],['Olympique Marsylia','Francja'],['Olympique Lyon','Francja'],
+ ['Ajax Amsterdam','Holandia'],['PSV Eindhoven','Holandia'],['Feyenoord','Holandia'],
+ ['FC Porto','Portugalia'],['Benfica Lizbona','Portugalia'],['Sporting CP','Portugalia'],
+ ['Celtic Glasgow','Szkocja'],['Rangers FC','Szkocja'],['Galatasaray','Turcja'],['Fenerbahçe','Turcja'],
+ ['Legia Warszawa','Polska'],['Lech Poznań','Polska'],['Wisła Kraków','Polska'],['Górnik Zabrze','Polska'],['Raków Częstochowa','Polska'],
+ ['Boca Juniors','Argentyna'],['River Plate','Argentyna'],['Flamengo','Brazylia'],['Santos FC','Brazylia'],
+ ['Dynamo Kijów','Ukraina'],['Szachtar Donieck','Ukraina'],['Olympiakos Pireus','Grecja'],['Panathinaikos','Grecja'],
+ ['Club Brugge','Belgia'],['RSC Anderlecht','Belgia']];
+
 /* ================= kategorie ================= */
 const CATS = [
  {id:'stolice', name:'Stolice', ic:'🏛️', gen: pairGen(COUNTRIES.map(c=>[c[0],c[1]]), {q:'Stolica tego kraju to…', rq:'Czyja to stolica?'})},
@@ -573,7 +633,13 @@ const CATS = [
  }},
  {id:'waluty', name:'Waluty', ic:'💱', gen: pairGen(CURRENCY, {q:'Waluta w tym kraju to…'})},
  {id:'miasta', name:'Miasta Polski', ic:'🏙️', gen: pairGen(CITIES, {q:'W jakim województwie leży?', rq:'Które miasto leży w tym województwie?'})},
- {id:'filmy', name:'Filmy i reżyserzy', ic:'🎬', gen: pairGen(FILMS, {q:'Kto wyreżyserował ten film?', rq:'Który film wyreżyserował(a)?'})},
+ {id:'filmy', name:'Filmy i reżyserzy', ic:'🎬', gen: pairGen(FILMS, {q:'Kto wyreżyserował ten film?', rq:'Który film wyreżyserował(a)?'})},
+ {id:'samochody', name:'Marki samochodów', ic:'🚗', gen: (() => {
+    const byModel = pairGen(CAR_MODELS, {q:'Jakiej marki jest ten model?'});
+    const byCountry = pairGen(CAR_BRANDS, {q:'Z jakiego kraju pochodzi ta marka?', rq:'Która marka pochodzi z tego kraju?'});
+    return used => (Math.random() < .55 ? byModel : byCountry)(used);
+ })()},
+ {id:'kluby', name:'Kluby piłkarskie', ic:'⚽', gen: pairGen(CLUBS, {q:'Z jakiego kraju jest ten klub?', rq:'Który klub jest z tego kraju?'})},
 ];
 const CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
 const MIX = { id:'mix', name:'Mieszane', ic:'🎲', gen: used => { const c = pick(CATS); const q = c.gen(used); q.src = c; return q; } };
