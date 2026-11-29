@@ -6,6 +6,8 @@
 <title>Zdobywca</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230c1320%22/%3E%3Crect x=%224%22 y=%224%22 width=%2211%22 height=%2211%22 rx=%222%22 fill=%22%234fd1c5%22/%3E%3Crect x=%2217%22 y=%224%22 width=%2211%22 height=%2211%22 rx=%222%22 fill=%22%23f472b6%22/%3E%3Crect x=%224%22 y=%2217%22 width=%2211%22 height=%2211%22 rx=%222%22 fill=%22%234fd1c5%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%2211%22 height=%2211%22 rx=%222%22 fill=%22%234fd1c5%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0c1320">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://0.peerjs.com wss://0.peerjs.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,8 +306,8 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;pad
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* ================= narzędzia ================= */
 const $ = s => document.querySelector(s);
@@ -1031,13 +1033,13 @@ function peerRoom(){
     function attach(c){
       c.on('open', () => { conns.set(c.peer, c); try { c.send({ t:'p', presence:me.presence }); } catch(e){} });
       c.on('data', m => {
-        if (!m || m.t !== 'p' || typeof m.presence !== 'object') return;
+        if (!m || m.t !== 'p' || !m.presence || typeof m.presence !== 'object') return;
+        try { if (JSON.stringify(m.presence).length > 8000) return; } catch(e) { return; }
         const isNew = !peers.has(c.peer);
         peers.set(c.peer, { peer:c.peer, presence:m.presence, updatedAt:Date.now() });
         fire(isNew ? [{ peer:c.peer }] : []);
       });
       c.on('close', () => {
-        (window.__netlog = window.__netlog || []).push(Math.round(performance.now()) + ' conn close');
         conns.delete(c.peer); const p = peers.get(c.peer); peers.delete(c.peer);
         if (closed) return;
         if (p) fire([], [{ peer:c.peer, presence:p.presence }]);
@@ -1060,12 +1062,12 @@ function peerRoom(){
       c.on('open', () => { if (!settled) { settled = true; resolve(api); } });
       setTimeout(() => { if (!settled) fail(new Error('not_found')); }, 10000);
     });
-    peer.on('connection', c => { if (role === 'host') attach(c); else c.close(); });
-    const log = (...a) => { (window.__netlog = window.__netlog || []).push([Math.round(performance.now()), ...a].join(' ')); };
-    peer.on('close', () => log('peer close'));
-    peer.on('disconnected', () => log('peer disconnected'));
+    peer.on('connection', c => {
+      // pokój jest dla dwóch osób: gospodarz przyjmuje tylko jednego gościa naraz
+      if (role !== 'host' || conns.size >= 1) { c.on('open', () => { try { c.close(); } catch(e){} }); return; }
+      attach(c);
+    });
     peer.on('error', e => {
-      log('peer error', e && e.type);
       // po połączeniu błędy serwera sygnalizacji (np. chwilowy brak sieci) nie zrywają gry; zerwanie widać po zamknięciu połączenia
       if (settled && e && e.type !== 'peer-unavailable' && conns.size) return;
       fail(new Error(e && e.type === 'peer-unavailable' ? 'not_found' : e && e.type === 'unavailable-id' ? 'taken' : 'network'));
@@ -1242,7 +1244,7 @@ async function joinRoom(code, name){
   Object.assign(NET, { role:'guest', r, code, myName:name });
   Object.assign(G, { st:null, qid:-1, seq:0, lastPh:null, lastCn:null, hostSeen:false });
   r.presence({ role:'guest', name });
-  NET.unsub = r.onPeers(onGuestPeers, () => { onlineLost('Połączenie z pokojem zostało przerwane.'); });
+  NET.unsub = r.onPeers(onGuestPeers, () => { onlineLost(G.hostSeen ? 'Połączenie z pokojem zostało przerwane.' : 'Ten pokój jest już zajęty przez innego gracza albo został zamknięty.'); });
   setTimeout(() => { if (NET.role === 'guest' && !G.hostSeen) showModal('Nie znaleziono pokoju', '<p>Nikt nie czeka w tym pokoju. Sprawdź kod albo poproś o nowy kod QR.</p>', [{label:'OK', primary:true, fn: () => leaveOnline()}]); }, 8000);
   if (!G.loop) { G.loop = true; requestAnimationFrame(guestLoop); }
 }
