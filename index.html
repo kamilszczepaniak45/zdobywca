@@ -591,6 +591,55 @@ const CLUBS = [ // klub, kraj
  ['Dynamo Kijów','Ukraina'],['Szachtar Donieck','Ukraina'],['Olympiakos Pireus','Grecja'],['Panathinaikos','Grecja'],
  ['Club Brugge','Belgia'],['RSC Anderlecht','Belgia']];
 
+const PLAYERS = [ // piłkarz, reprezentacja
+ ['Robert Lewandowski','Polska'],['Zbigniew Boniek','Polska'],['Grzegorz Lato','Polska'],['Kazimierz Deyna','Polska'],
+ ['Jakub Błaszczykowski','Polska'],['Wojciech Szczęsny','Polska'],['Lionel Messi','Argentyna'],['Diego Maradona','Argentyna'],
+ ['Cristiano Ronaldo','Portugalia'],['Luís Figo','Portugalia'],['Eusébio','Portugalia'],['Kylian Mbappé','Francja'],
+ ['Zinédine Zidane','Francja'],['Thierry Henry','Francja'],['Neymar','Brazylia'],['Pelé','Brazylia'],['Ronaldinho','Brazylia'],
+ ['Kaká','Brazylia'],['Vinícius Júnior','Brazylia'],['Erling Haaland','Norwegia'],['Harry Kane','Anglia'],['David Beckham','Anglia'],
+ ['Wayne Rooney','Anglia'],['Jude Bellingham','Anglia'],['Luka Modrić','Chorwacja'],['Mohamed Salah','Egipt'],
+ ['Kevin De Bruyne','Belgia'],['Andrés Iniesta','Hiszpania'],['Xavi','Hiszpania'],['Iker Casillas','Hiszpania'],['Lamine Yamal','Hiszpania'],
+ ['Gianluigi Buffon','Włochy'],['Andrea Pirlo','Włochy'],['Francesco Totti','Włochy'],['Franz Beckenbauer','Niemcy'],
+ ['Manuel Neuer','Niemcy'],['Toni Kroos','Niemcy'],['Zlatan Ibrahimović','Szwecja'],['Johan Cruyff','Holandia'],
+ ['Marco van Basten','Holandia'],['Arjen Robben','Holandia'],['Virgil van Dijk','Holandia'],['Andrij Szewczenko','Ukraina'],
+ ['Gheorghe Hagi','Rumunia'],['Christo Stoiczkow','Bułgaria'],['Didier Drogba','Wybrzeże Kości Słoniowej'],['Samuel Eto\'o','Kamerun'],
+ ['Son Heung-min','Korea Południowa'],['Luis Suárez','Urugwaj'],['Chwicza Kwaracchelia','Gruzja'],['Christian Pulisic','Stany Zjednoczone'],
+ ['Hidetoshi Nakata','Japonia']];
+const CHARACTERS = [ // postać, film / bajka / serial
+ ['Simba','Król Lew'],['Timon','Król Lew'],['Nemo','Gdzie jest Nemo?'],['Dory','Gdzie jest Nemo?'],['Elsa','Kraina lodu'],['Olaf','Kraina lodu'],
+ ['Chudy','Toy Story'],['Buzz Astral','Toy Story'],['Osioł','Shrek'],['Fiona','Shrek'],['Prosiaczek','Kubuś Puchatek'],['Smerfetka','Smerfy'],
+ ['Hermiona Granger','Harry Potter'],['Frodo Baggins','Władca Pierścieni'],['Gandalf','Władca Pierścieni'],['Geralt z Rivii','Wiedźmin'],
+ ['Darth Vader','Gwiezdne wojny'],['Zygzak McQueen','Auta'],['Gru','Jak ukraść księżyc'],['Sulley','Potwory i spółka'],['Remy','Ratatuj'],
+ ['Ariel','Mała syrenka'],['Dżin','Aladyn'],['Mushu','Mulan'],['Kapitan Hak','Piotruś Pan'],['Homer Simpson','Simpsonowie'],
+ ['Skalmar','SpongeBob Kanciastoporty'],['Pikachu','Pokémon'],['George','Świnka Peppa'],['Marshall','Psi Patrol'],
+ ['Sheldon Cooper','Teoria wielkiego podrywu'],['Walter White','Breaking Bad'],['Jedenastka','Stranger Things'],['Jon Snow','Gra o tron'],
+ ['Joey Tribbiani','Przyjaciele'],['Ferdynand Kiepski','Świat według Kiepskich'],['Lucy Wilska','Ranczo'],['Hans Kloss','Stawka większa niż życie'],
+ ['Szarik','Czterej pancerni i pies'],['Kargul','Sami swoi'],['Jack Sparrow','Piraci z Karaibów'],['Neo','Matrix'],
+ ['Marty McFly','Powrót do przyszłości'],['Hannibal Lecter','Milczenie owiec'],['Vito Corleone','Ojciec chrzestny']];
+const NUMBERS = [ // pytanie, liczba
+ ['Ile kości ma dorosły człowiek?',206],['Ile zębów ma dorosły człowiek (z ósemkami)?',32],['Ile nóg ma pająk?',8],['Ile nóg ma owad?',6],
+ ['Ile serc ma ośmiornica?',3],['Ile nóg ma krab?',10],['Ile ramion ma zwykle rozgwiazda?',5],['Ile dni ma rok przestępny?',366],
+ ['Ile minut ma doba?',1440],['Ile sekund ma godzina?',3600],['Ile pełnych tygodni ma rok?',52],['Ile planet ma Układ Słoneczny?',8],
+ ['Ile jest kontynentów?',7],['Ile województw ma Polska?',16],['Ile liter ma polski alfabet?',32],['Ilu posłów zasiada w Sejmie?',460],
+ ['Ilu senatorów zasiada w Senacie?',100],['Ile lat trwa kadencja prezydenta Polski?',5],['Ile państw należy do Unii Europejskiej?',27],
+ ['Ile stanów mają Stany Zjednoczone?',50],['Ilu zawodników drużyny piłkarskiej gra na boisku?',11],['Ilu zawodników drużyny siatkarskiej gra na boisku?',6],
+ ['Ilu zawodników drużyny koszykarskiej gra na boisku?',5],['Ile minut trwa mecz piłkarski bez doliczonego czasu?',90],
+ ['Ile metrów ma jedno okrążenie bieżni stadionu?',400],['Ile pełnych kilometrów ma maraton?',42],['Ile pól ma szachownica?',64],
+ ['Ile pionków ma jeden gracz w szachach?',8],['Ile kart ma talia bez jokerów?',52],['Ile kolorów ma tęcza?',7],['Ile strun ma klasyczna gitara?',6],
+ ['Ile klawiszy ma standardowy fortepian?',88],['Ile krawędzi ma sześcian?',12],['Ile stopni ma suma kątów w trójkącie?',180],
+ ['W ilu stopniach Celsjusza wrze woda na poziomie morza?',100],['Ile lat małżeństwa to złote gody?',50],['Ile metrów ma kilometr?',1000],
+ ['Ile wynosi pierwiastek kwadratowy z 144?',12]];
+const PROVERBS = [ // początek, zakończenie
+ ['Gdzie kucharek sześć, tam…','nie ma co jeść'],['Darowanemu koniowi…','nie zagląda się w zęby'],['Kto rano wstaje, temu…','Pan Bóg daje'],
+ ['Nie chwal dnia…','przed zachodem słońca'],['Lepszy wróbel w garści…','niż gołąb na dachu'],['Kto pod kim dołki kopie…','ten sam w nie wpada'],
+ ['Nie wszystko złoto…','co się świeci'],['Co nagle…','to po diable'],['Apetyt rośnie…','w miarę jedzenia'],['Gdy kota nie ma…','myszy harcują'],
+ ['Mądry Polak…','po szkodzie'],['Fortuna kołem…','się toczy'],['Bez pracy…','nie ma kołaczy'],['Czym skorupka za młodu nasiąknie…','tym na starość trąci'],
+ ['Jaki pan…','taki kram'],['Kropla drąży…','skałę'],['Prawdziwych przyjaciół…','poznaje się w biedzie'],['Wszędzie dobrze…','ale w domu najlepiej'],
+ ['Nie ma dymu…','bez ognia'],['Kto mieczem wojuje…','od miecza ginie'],['Jak sobie pościelesz…','tak się wyśpisz'],['Ziarnko do ziarnka…','a zbierze się miarka'],
+ ['Dzieci i ryby…','głosu nie mają'],['Nosił wilk razy kilka…','ponieśli i wilka'],['Kuj żelazo…','póki gorące'],['Nie od razu…','Kraków zbudowano'],
+ ['Złej baletnicy…','przeszkadza rąbek u spódnicy'],['Mowa jest srebrem…','a milczenie złotem'],['Jedna jaskółka…','wiosny nie czyni'],
+ ['Śpiesz się…','powoli'],['Kto pyta…','nie błądzi'],['Pierwsze koty…','za płoty'],['Wilk syty…','i owca cała'],['Tonący…','brzytwy się chwyta']];
+
 /* ================= kategorie ================= */
 const CATS = [
  {id:'stolice', name:'Stolice', ic:'🏛️', gen: pairGen(COUNTRIES.map(c=>[c[0],c[1]]), {q:'Stolica tego kraju to…', rq:'Czyja to stolica?'})},
@@ -639,7 +688,16 @@ const CATS = [
     const byCountry = pairGen(CAR_BRANDS, {q:'Z jakiego kraju pochodzi ta marka?', rq:'Która marka pochodzi z tego kraju?'});
     return used => (Math.random() < .55 ? byModel : byCountry)(used);
  })()},
- {id:'kluby', name:'Kluby piłkarskie', ic:'⚽', gen: pairGen(CLUBS, {q:'Z jakiego kraju jest ten klub?', rq:'Który klub jest z tego kraju?'})},
+ {id:'kluby', name:'Kluby piłkarskie', ic:'⚽', gen: pairGen(CLUBS, {q:'Z jakiego kraju jest ten klub?', rq:'Który klub jest z tego kraju?'})},
+ {id:'pilkarze', name:'Piłkarze', ic:'🥅', gen: pairGen(PLAYERS, {q:'W reprezentacji jakiego kraju grał(a)?', rq:'Kto grał w reprezentacji tego kraju?'})},
+ {id:'postacie_film', name:'Bajki, filmy i seriale', ic:'🍿', gen: pairGen(CHARACTERS, {q:'Z jakiego filmu, bajki lub serialu jest ta postać?', rq:'Która postać jest z tego tytułu?'})},
+ {id:'liczby', name:'Liczby i fakty', ic:'🔢', gen: used => {
+    let e, t=0; do { e = pick(NUMBERS); } while (used.has(e[0]) && ++t<80); used.add(e[0]);
+    const n = e[1], step = n <= 12 ? 1 : Math.max(1, Math.round(n * 0.08)), s = new Set([n]);
+    while (s.size < 4) { const v = n + pick([1,2,3,4]) * step * (Math.random()<.5?-1:1); if (v > 0) s.add(v); }
+    return mk('Ile?', e[0], String(n), [...s].filter(v=>v!==n).map(String));
+ }},
+ {id:'przyslowia', name:'Przysłowia', ic:'💬', gen: pairGen(PROVERBS, {q:'Dokończ przysłowie'})},
 ];
 const CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
 const MIX = { id:'mix', name:'Mieszane', ic:'🎲', gen: used => { const c = pick(CATS); const q = c.gen(used); q.src = c; return q; } };
